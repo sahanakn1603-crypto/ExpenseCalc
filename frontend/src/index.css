@@ -1,0 +1,112 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply text-slate-100 antialiased font-sans selection:bg-blue-600 selection:text-white;
+    min-height: 100vh;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+
+    /* Clean dark background */
+    background-color: #0B1120;
+    background-image:
+      radial-gradient(circle at 10% 0%, rgba(37, 99, 235, 0.08) 0%, transparent 35%),
+      radial-gradient(circle at 90% 100%, rgba(16, 185, 129, 0.05) 0%, transparent 35%);
+    background-attachment: fixed;
+  }
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 9999px;
+  border: 2px solid #0B1120;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Base card */
+.glass-card {
+  background: #182338;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  transition: all 0.25s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(148, 163, 184, 0.25);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+}
+
+/* Indigo card */
+.glass-card-indigo {
+  background: linear-gradient(135deg, #202847 0%, #182338 100%);
+  border: 1px solid rgba(129, 140, 248, 0.18);
+}
+
+/* Emerald card */
+.glass-card-emerald {
+  background: linear-gradient(135deg, #163B35 0%, #182338 100%);
+  border: 1px solid rgba(52, 211, 153, 0.20);
+}
+
+/* Rose card */
+.glass-card-rose {
+  background: linear-gradient(135deg, #3A2030 0%, #182338 100%);
+  border: 1px solid rgba(251, 113, 133, 0.20);
+}
+
+/* Amber card */
+.glass-card-amber {
+  background: linear-gradient(135deg, #3A3020 0%, #182338 100%);
+  border: 1px solid rgba(251, 191, 36, 0.20);
+}
+
+/* Cyan card */
+.glass-card-cyan {
+  background: linear-gradient(135deg, #19344A 0%, #182338 100%);
+  border: 1px solid rgba(34, 211, 238, 0.20);
+}
+
+/* Gradient text */
+.text-gradient-aurora {
+  background: linear-gradient(135deg, #60A5FA 0%, #818CF8 50%, #C084FC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-emerald {
+  background: linear-gradient(135deg, #34D399 0%, #2DD4BF 50%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-sunset {
+  background: linear-gradient(135deg, #FBBF24 0%, #FB923C 50%, #F97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Ambient effects */
+.ambient-glow-purple {
+  filter: drop-shadow(0 0 10px rgba(139, 92, 246, 0.20));
+}
+
+.ambient-glow-blue {
+  filter: drop-shadow(0 0 10px rgba(59, 130, 246, 0.20));
+}
