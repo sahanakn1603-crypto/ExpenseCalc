@@ -621,11 +621,10 @@ const addGuestToGroup = async (
   guestData: { name: string; phone?: string; email?: string }
 ): Promise<Participant> => {
   // Save the guest in the backend database first.
-  const backendParticipant = await addGroupParticipantApi(groupId, {
-    member_type: 'guest',
-    guest_name: guestData.name.trim(),
-    email: guestData.email?.trim() || undefined,
-  });
+ const backendParticipant = await addGroupParticipantApi(groupId, {
+  member_type: 'guest',
+  guest_name: guestData.name.trim(),
+});
 
   // Use the real UUID returned by the backend.
   const newGuest: Participant = {
