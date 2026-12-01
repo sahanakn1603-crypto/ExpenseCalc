@@ -22,11 +22,14 @@ export const AddGuestModal: React.FC<AddGuestModalProps> = ({
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim()) return;
+ 
+const handleSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
 
-    addGuestToGroup(groupId, {
+  if (!name.trim()) return;
+
+  try {
+    await addGuestToGroup(groupId, {
       name: name.trim(),
       phone: phone.trim() || undefined,
       email: email.trim() || undefined,
@@ -36,7 +39,16 @@ export const AddGuestModal: React.FC<AddGuestModalProps> = ({
     setPhone('');
     setEmail('');
     onClose();
-  };
+  } catch (error) {
+    console.error('Failed to add guest:', error);
+    alert(
+      error instanceof Error
+        ? error.message
+        : 'Unable to add guest. Please try again.'
+    );
+  }
+};
+
 
   const labelClass =
     'flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-wider text-slate-200';

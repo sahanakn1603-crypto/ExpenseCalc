@@ -79,7 +79,7 @@ interface AppContextType {
   addGuestToGroup: (
     groupId: string,
     guestData: { name: string; phone?: string; email?: string }
-  ) => Participant;
+  ) => Promise<Participant>;
   inviteUserToGroup: (groupId: string, userId: string) => void;
   acceptGroupInvitation: (groupId: string) => void;
   declineGroupInvitation: (groupId: string) => void;
@@ -615,36 +615,53 @@ useEffect(() => {
     );
   };
 
-  const addGuestToGroup = (
-    groupId: string,
-    guestData: { name: string; phone?: string; email?: string }
-  ): Participant => {
-    const newGuest: Participant = {
-      id: `p-guest-${Date.now().toString().slice(-4)}`,
-      name: `${guestData.name} (Guest)`,
-      phone: guestData.phone,
-      email: guestData.email,
-      avatar:
-        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
-      isGuest: true,
-      role: 'member',
-      status: 'active',
-      joinedAt: new Date().toISOString(),
-    };
+  
+const addGuestToGroup = async (
+  groupId: string,
+  guestData: { name: string; phone?: string; email?: string }
+): Promise<Participant> => {
+  // Save the guest in the backend database first.
+  const backendParticipant = await addGroupParticipantApi(groupId, {
+    member_type: 'guest',
+    guest_name: guestData.name.trim(),
+    email: guestData.email?.trim() || undefined,
+  });
 
-    setGroups((prev) =>
-      prev.map((g) =>
-        g.id === groupId
-          ? {
-              ...g,
-              participants: [...g.participants, newGuest],
-            }
-          : g
-      )
-    );
-
-    return newGuest;
+  // Use the real UUID returned by the backend.
+  const newGuest: Participant = {
+    id: backendParticipant.id,
+    name:
+      backendParticipant.name ||
+      backendParticipant.guest_name ||
+      guestData.name,
+    email: backendParticipant.email || guestData.email,
+    avatar:
+      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150',
+    isGuest: true,
+    role: backendParticipant.role,
+    status: 'active',
+    joinedAt: backendParticipant.joined_at,
   };
+
+  setGroups((prev) =>
+    prev.map((group) =>
+      group.id === groupId
+        ? {
+            ...group,
+            participants: [
+              ...group.participants.filter(
+                (participant) => participant.id !== newGuest.id
+              ),
+              newGuest,
+            ],
+          }
+        : group
+    )
+  );
+
+  return newGuest;
+};
+
 
   const inviteUserToGroup = (groupId: string, userId: string) => {
     const targetUser = users.find((u) => u.id === userId);
