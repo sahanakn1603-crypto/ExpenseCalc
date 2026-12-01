@@ -17,7 +17,7 @@ app = FastAPI(
 # 1. Allow React frontend to communicate with FastAPI
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=["http://localhost:5173","https://expensecalc-0zxy.onrender.com"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -62,5 +62,5 @@ def database_health():
         return {
             "status": "error",
             "database": "disconnected",
-            "detail": str(error)
+            "detail": "Database connection failed"
         }
